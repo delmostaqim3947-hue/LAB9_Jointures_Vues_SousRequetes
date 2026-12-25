@@ -1,0 +1,75 @@
+==================================================
+LAB 9 - RESULTATS DES REQUETES SQL
+==================================================
+
+1. DONNEES INSEREES
+
+ETUDIANT :
+- Alice Martin
+- Bob Dupont
+- Charlie Leroy
+
+PROFESSEUR :
+- Prof. Smith : Informatique
+- Prof. Jones : Mathématiques
+
+COURS :
+- Bases de Données : DB101
+- Algèbre Linéaire : MATH201
+
+Les tables ENSEIGNEMENT et INSCRIPTION sont vides.
+
+
+2. RESULTATS DES JOINTURES
+
+INNER JOIN :
+Empty set.
+
+LEFT JOIN :
+Les trois étudiants apparaissent avec des valeurs
+NULL dans les colonnes d'inscription.
+
+JOINTURE DE PLUSIEURS TABLES :
+Empty set.
+
+
+3. RESULTATS DES VUES
+
+VUE_ETUDIANT_COURS :
+Les trois étudiants apparaissent avec nombre_cours = 0.
+
+WHERE nombre_cours > 1 :
+Empty set.
+
+VUE_NOTES_MOYENNES :
+Aucune ligne retournee.
+
+
+4. RESULTATS DES SOUS-REQUETES
+
+Sous-requete scalaire :
+Empty set.
+
+Sous-requete avec IN :
+Empty set.
+
+Sous-requete avec NOT IN :
+Les trois étudiants sont retournes.
+
+Sous-requete correlee :
+Empty set.
+
+Sous-requete dans SELECT :
+Les trois étudiants apparaissent avec nombre_cours = 0.
+
+
+5. OPTIMISATION SQL
+
+- Creation des index effectuee.
+- Commande EXPLAIN executee pour analyser
+  le plan d'execution de la requete.
+
+
+==================================================
+FIN DES RESULTATS
+==================================================

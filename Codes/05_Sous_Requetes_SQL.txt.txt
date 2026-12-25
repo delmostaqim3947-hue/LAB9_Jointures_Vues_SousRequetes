@@ -1,0 +1,77 @@
+USE universite;
+
+-- 1. SOUS-REQUETE SCALAIRE
+
+SELECT nom
+FROM ETUDIANT
+WHERE id IN (
+    SELECT etudiant_id
+    FROM INSCRIPTION
+    WHERE note > (
+        SELECT AVG(note)
+        FROM INSCRIPTION
+    )
+);
+
+
+-- 2. SOUS-REQUETE AVEC IN
+
+SELECT nom
+FROM ETUDIANT
+WHERE id IN (
+    SELECT etudiant_id
+    FROM INSCRIPTION
+    WHERE cours_id = (
+        SELECT id
+        FROM COURS
+        WHERE code = 'DB101'
+    )
+);
+
+
+-- 3. SOUS-REQUETE AVEC NOT IN
+
+SELECT nom
+FROM ETUDIANT
+WHERE id NOT IN (
+    SELECT etudiant_id
+    FROM INSCRIPTION
+    WHERE cours_id = (
+        SELECT id
+        FROM COURS
+        WHERE code = 'DB101'
+    )
+);
+
+
+-- 4. SOUS-REQUETE CORRELEE
+
+SELECT e.nom, c.titre, i.note
+FROM ETUDIANT e
+JOIN INSCRIPTION i ON e.id = i.etudiant_id
+JOIN COURS c ON i.cours_id = c.id
+WHERE i.note = (
+    SELECT MAX(note)
+    FROM INSCRIPTION
+    WHERE cours_id = c.id
+);
+
+
+-- 5. SOUS-REQUETE DANS SELECT
+
+SELECT
+    e.nom,
+    (SELECT COUNT(*)
+     FROM INSCRIPTION
+     WHERE etudiant_id = e.id) AS nombre_cours
+FROM ETUDIANT e;
+
+
+-- 6. COMPARAISON AVEC LEFT JOIN ET GROUP BY
+
+SELECT
+    e.nom,
+    COUNT(i.cours_id) AS nombre_cours
+FROM ETUDIANT e
+LEFT JOIN INSCRIPTION i ON e.id = i.etudiant_id
+GROUP BY e.id, e.nom;

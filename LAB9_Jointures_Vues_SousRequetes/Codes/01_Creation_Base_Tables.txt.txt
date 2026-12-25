@@ -1,0 +1,36 @@
+CREATE DATABASE IF NOT EXISTS universite;
+USE universite;
+
+CREATE TABLE ETUDIANT (
+    id INT PRIMARY KEY,
+    nom VARCHAR(100),
+    email VARCHAR(100)
+);
+
+CREATE TABLE PROFESSEUR (
+    id INT PRIMARY KEY,
+    nom VARCHAR(100),
+    email VARCHAR(100),
+    departement VARCHAR(100)
+);
+
+CREATE TABLE COURS (
+    id INT PRIMARY KEY,
+    titre VARCHAR(100),
+    code VARCHAR(20),
+    credits INT
+);
+
+CREATE TABLE ENSEIGNEMENT (
+    cours_id INT,
+    professeur_id INT,
+    annee INT,
+    PRIMARY KEY (cours_id, professeur_id, annee)
+);
+
+CREATE TABLE INSCRIPTION (
+    etudiant_id INT,
+    cours_id INT,
+    note DECIMAL(4,2),
+    PRIMARY KEY (etudiant_id, cours_id)
+);

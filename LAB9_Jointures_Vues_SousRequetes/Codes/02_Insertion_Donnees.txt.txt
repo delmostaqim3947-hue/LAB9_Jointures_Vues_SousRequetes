@@ -1,0 +1,17 @@
+USE universite;
+
+-- Insertion des étudiants
+INSERT INTO ETUDIANT (id, nom, email) VALUES
+(1, 'Alice Martin', 'alice@univ.fr'),
+(2, 'Bob Dupont', 'bob@univ.fr'),
+(3, 'Charlie Leroy', 'charlie@univ.fr');
+
+-- Insertion des professeurs
+INSERT INTO PROFESSEUR (id, nom, email, departement) VALUES
+(1, 'Prof. Smith', 'smith@univ.fr', 'Informatique'),
+(2, 'Prof. Jones', 'jones@univ.fr', 'Mathématiques');
+
+-- Insertion des cours
+INSERT INTO COURS (id, titre, code, credits) VALUES
+(1, 'Bases de Données', 'DB101', 5),
+(2, 'Algèbre Linéaire', 'MATH201', 4);

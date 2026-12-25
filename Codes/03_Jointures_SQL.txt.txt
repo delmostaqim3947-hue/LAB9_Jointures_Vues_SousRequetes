@@ -1,0 +1,27 @@
+USE universite;
+
+-- 1. INNER JOIN
+
+SELECT e.nom, i.cours_id, i.note
+FROM ETUDIANT e
+INNER JOIN INSCRIPTION i
+    ON e.id = i.etudiant_id;
+
+
+-- 2. LEFT JOIN
+
+SELECT e.nom, i.cours_id, i.note
+FROM ETUDIANT e
+LEFT JOIN INSCRIPTION i
+    ON e.id = i.etudiant_id;
+
+
+-- 3. JOINTURE DE PLUSIEURS TABLES AVEC CONDITION
+
+SELECT e.nom, c.titre, i.note
+FROM ETUDIANT e
+JOIN INSCRIPTION i
+    ON e.id = i.etudiant_id
+JOIN COURS c
+    ON i.cours_id = c.id
+WHERE c.credits > 4;

@@ -1,0 +1,47 @@
+==================================================
+LAB 9 - JOINTURES, VUES ET SOUS-REQUETES
+RESUME ET CONCLUSION
+==================================================
+
+1. LES JOINTURES
+
+- INNER JOIN : retourne les lignes qui ont une correspondance
+  dans les deux tables.
+
+- LEFT JOIN : conserve toutes les lignes de la table de gauche,
+  même sans correspondance.
+
+
+2. LES VUES
+
+Les vues permettent d'enregistrer une requete SQL sous un nom
+et de simplifier son utilisation.
+
+
+3. LES SOUS-REQUETES
+
+Les sous-requetes permettent d'utiliser le resultat d'une
+requete dans une autre requete.
+
+
+4. LES INDEX
+
+Les index peuvent ameliorer les recherches et les jointures
+dans une base de donnees.
+
+
+5. EXPLAIN
+
+La commande EXPLAIN permet d'analyser le plan d'execution
+d'une requete SQL.
+
+
+6. CONCLUSION
+
+Ce laboratoire a permis de pratiquer les jointures SQL,
+la creation et la modification des vues, les sous-requetes
+et les bases de l'optimisation des requetes SQL.
+
+==================================================
+FIN LAB 9
+==================================================

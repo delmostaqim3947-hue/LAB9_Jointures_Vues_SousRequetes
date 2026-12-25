@@ -1,0 +1,25 @@
+USE universite;
+
+-- 1. CREATION DES INDEX
+
+CREATE INDEX idx_inscription_etudiant
+ON INSCRIPTION(etudiant_id);
+
+
+CREATE INDEX idx_inscription_cours
+ON INSCRIPTION(cours_id);
+
+
+CREATE INDEX idx_cours_code
+ON COURS(code);
+
+
+-- 2. ANALYSE AVEC EXPLAIN
+
+EXPLAIN
+SELECT e.nom, c.titre
+FROM ETUDIANT e
+JOIN INSCRIPTION i
+    ON e.id = i.etudiant_id
+JOIN COURS c
+    ON i.cours_id = c.id;
